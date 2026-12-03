@@ -82,7 +82,7 @@ Present, then **stop and wait for Aaron's go**:
 git add <post + images> && git commit -m "Publish: <title>" && git push
 ```
 
-Single commit; don't also run /ship for the post. Then verify live:
+Single commit; don't also run /send-it for the post. Then verify live:
 `curl -sI https://aaronroy.com/<slug>/` returns 200 (Vercel takes ~1 min) and
 the post appears in `https://aaronroy.com/rss.xml`.
 

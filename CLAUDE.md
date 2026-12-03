@@ -18,9 +18,9 @@ The blog pipeline is split across three skills — each ends where the next begi
 
 `blog-publish` owns the mechanics (frontmatter, images, links, llms.txt, tests,
 single publish commit + live verification) — design rationale in
-`.claude/decisions/005-blog-publish-skill.md`. General git skills (`/ship` for
+`.claude/decisions/005-blog-publish-skill.md`. General git skills (`/send-it` for
 mid-session commits, `/wrap-up` for session closeout) apply here like any repo,
-but don't use `/ship` for a post — `blog-publish` makes its own publish commit.
+but don't use `/send-it` for a post — `blog-publish` makes its own publish commit.
 
 ## Tech Stack
 
