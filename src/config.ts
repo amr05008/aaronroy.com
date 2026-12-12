@@ -56,7 +56,7 @@ export const AUTHOR = {
 
   // Social profiles (for enhanced schema.org structured data)
   social: {
-    twitter: 'https://twitter.com/aaronmroy',
+    twitter: 'https://twitter.com/aaron_wa',
     linkedin: 'https://linkedin.com/in/aaronmichaelroy',
     github: 'https://github.com/amr05008',
     youtube: 'https://www.youtube.com/@aaron_wa',
