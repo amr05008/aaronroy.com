@@ -161,7 +161,7 @@ const LASTMOD = buildLastmodMap();
  * must resolve to a real date, so a slug-derivation drift fails the build
  * instead of silently shipping a post with no freshness signal.
  */
-const LASTMOD_EXEMPT = new Set([`${SITE}/about/`, `${SITE}/competitive-analysis/`]);
+const LASTMOD_EXEMPT = new Set([`${SITE}/about/`, `${SITE}/competitive-analysis/`, `${SITE}/product-and-ai/`]);
 
 /**
  * Verify the emitted sitemap after the build, and fail if it's wrong.

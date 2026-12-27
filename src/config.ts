@@ -15,7 +15,7 @@ export const BUTTONDOWN_USERNAME = 'aaronroy';
 
 export const SITE = {
   title: 'Aaron Roy',
-  description: 'Experiences and learnings on product, growth, bikes and whatever else I wander into.',
+  description: 'What I learn about product management and building with AI, plus bikes and whatever else I wander into.',
   url: 'https://aaronroy.com',
   // Stable schema.org @id for the site as a WebSite entity (homepage schema)
   id: 'https://aaronroy.com/#website',
@@ -48,6 +48,8 @@ export const AUTHOR = {
     'Product Management',
     'Product-Led Growth',
     'Artificial Intelligence',
+    'AI Agents',
+    'LLM Evaluation',
     'SaaS',
     'Startups',
     '3D Printing',
