@@ -8,7 +8,8 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 - `npm run test` — production build + Playwright suite (`tests/smoke.spec.ts`, `tests/related.spec.ts`). `npm run test:quick` skips the build. `.github/workflows/test.yml` runs the full suite on every pull request (direct pushes to `main`, including `blog-publish`, are not covered).
 - **Port 4321 must be free** for `npm run test`: Playwright starts its own preview server and refuses to reuse `npm run dev` so drafts aren't tested.
 - **Local dates render a day early**: `toLocaleDateString` formats UTC-midnight `pubDate`s in local time while Vercel builds in UTC. Use `TZ=UTC npm run build` (or `TZ=UTC npm run dev`) when verifying dates locally.
-- **`overrides` in `package.json`:** `@tailwindcss/typography` pins a vulnerable `postcss-selector-parser`; drop the override once it ships a patched pin or the Tailwind 4 upgrade lands.
+- **`overrides` in `package.json`:** `@tailwindcss/typography` pins a vulnerable `postcss-selector-parser`; drop the override only once the plugin ships a patched pin or is removed (0.5.20 supports Tailwind 4 and still has the bad pin).
+- **Node 22.22.1 or later:** `sitemap` 10 (via `@astrojs/sitemap`) requires it. Not in `engines`, because Vercel would let that override the project's Node setting.
 
 ## Skills & Git Boundary
 
