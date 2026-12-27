@@ -415,7 +415,7 @@ Wired via build-time env vars — the component emits nothing when `PUBLIC_POSTH
 - `PUBLIC_POSTHOG_KEY` — project public key (`phc_…`), set in Vercel (Production + Preview) and local `.env`
 - `PUBLIC_POSTHOG_HOST` — optional; defaults to the same-origin reverse-proxy path `/zuko`
 
-**Reverse proxy:** `vercel.json` rewrites `/zuko/*` → PostHog so the browser only talks to `aaronroy.com` (adblock resistance). ⚠️ Because of `trailingSlash: 'always'`, each trailing-slash PostHog endpoint needs a *literal* rewrite (`/zuko/e/`, `/zuko/i/v0/e/`, `/zuko/flags/`, `/zuko/decide/`) — a wildcard `:path*` won't match them and events silently 404. See `.env.example` and CLAUDE.md for details.
+**Reverse proxy:** `vercel.json` rewrites `/zuko/*` → PostHog so the browser only talks to `aaronroy.com` (adblock resistance). ⚠️ Because of `trailingSlash: 'always'`, each trailing-slash PostHog endpoint needs a *literal* rewrite (`/zuko/e/`, `/zuko/i/v0/e/`, `/zuko/flags/`, `/zuko/decide/`) — a wildcard `:path*` won't match them and events silently 404. See `.env.example` and AGENTS.md for details.
 
 ## Deployment
 
