@@ -99,7 +99,7 @@ Then remind Aaron to **send the Buttondown email notification** — the bottom-o
 form promises subscribers "an email when I post something new", and on the Free plan
 the send is manual (no RSS-to-email). A 2-line email in Buttondown (title, one
 sentence, link to the live URL) keeps the promise; skipping it silently breaks it.
-Claude can't send it — Aaron does this at buttondown.com/emails. Skip only if the
+Agents can't send it — Aaron does this at buttondown.com/emails. Skip only if the
 subscriber count is zero (check the Buttondown dashboard).
 
 Report the live URL, follow-ups (including whether the Buttondown send happened
@@ -123,7 +123,7 @@ or is on Aaron), and point at content-plan for promotion.
   `/category/ai/` URL in Search Console is what skipping it costs.
 - **Editing robots.txt casually** — the crawl-trap `Disallow` rules are
   duplicated across user-agent groups deliberately (robots.txt is
-  most-specific-wins, so a named group ignores the `*` group entirely). Adding a
+  most-specific-user-agent-wins, so a named group ignores the `*` group entirely). Adding a
   new crawler as its own block silently exempts it. A smoke test catches this;
   don't "tidy" the duplication away.
 - **Non-standard aspect ratio source image (row 8)** — Don't stretch or

@@ -21,6 +21,10 @@
  *   GSC_SERVICE_ACCOUNT_JSON   full JSON key, or a path to the .json file
  *   DISCORD_CONTENT_STUDIO_WEBHOOK   only needed with --post
  *
+ * Setup: create a GCP project → enable the Search Console API → create a
+ * service account + JSON key → add the service-account email as a user on the
+ * Search Console property. The property string is auto-detected.
+ *
  * Exits non-zero on any failure. A monitoring script that fails quietly is
  * worse than no monitoring script — it converts "broken" into "all clear".
  */
@@ -62,7 +66,7 @@ function loadServiceAccount() {
     die(
       'GSC_SERVICE_ACCOUNT_JSON is not set.\n' +
         `  Add it to ${ENV_FILE} as either the JSON itself or a path to the .json key file.\n` +
-        '  See the setup steps in AGENTS.md ("GSC indexing report").'
+        '  Setup: GCP project → enable Search Console API → service account + JSON key → add service-account email as a user in Search Console.'
     );
   }
   const text = raw.trim().startsWith('{') ? raw : fs.readFileSync(raw.trim(), 'utf8');
