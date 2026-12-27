@@ -19,6 +19,8 @@ write, and promotion after). The gap is the mechanical publish pipeline.
 
 ## Decision
 
+*(2026-12-26: moved to `.agents/skills/blog-publish/SKILL.md` with `.claude/skills` symlinked to `../.agents/skills` so every Agent Skills harness discovers it.)*
+
 Add a **repo-local** skill at `.claude/skills/blog-publish/SKILL.md` covering
 scaffold → checklist → gated publish. Repo-local (not `~/.claude/skills/`)
 because it is useless without the checkout — it edits files, runs
