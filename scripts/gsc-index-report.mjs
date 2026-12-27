@@ -62,7 +62,7 @@ function loadServiceAccount() {
     die(
       'GSC_SERVICE_ACCOUNT_JSON is not set.\n' +
         `  Add it to ${ENV_FILE} as either the JSON itself or a path to the .json key file.\n` +
-        '  See the setup steps in CLAUDE.md ("GSC indexing report").'
+        '  See the setup steps in AGENTS.md ("GSC indexing report").'
     );
   }
   const text = raw.trim().startsWith('{') ? raw : fs.readFileSync(raw.trim(), 'utf8');
