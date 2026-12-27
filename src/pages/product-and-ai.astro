@@ -63,12 +63,12 @@ const schema = {
         I believe good product managers are still responsible for figuring out what to build, who to build it for and why to build it. How we get to those decisions, and how we communicate them, is what has changed.
       </p>
       <p>
-        I hire and mentor product managers, and I spend a lot of my evenings building things with AI. This page is what I believe so far, with the posts where I show my work. These are my opinions and not the official position of my employer (Manychat).
+        I'm a product director by day, and I spend a lot of my evenings building things with AI. This page is what I believe so far, with the posts where I show my work. These are my opinions and not the official position of my employer (Manychat).
       </p>
 
       <h2>Product managers should build</h2>
       <p>
-        You should know how to design, build, host and deploy an interactive prototype. It's a lot cheaper to learn from a prototype that your idea is way off the mark than it is from shipped code. Get comfortable with GitHub, MCPs and skills too, so you spend more time with customers and less time copying and pasting between tools.
+        You should know how to design, build, host and deploy an interactive prototype. It's a lot cheaper to learn from a prototype that your workflow is way off the mark than it is from shipped code. Get comfortable with GitHub, MCPs (how AI tools connect to the products you use) and skills (reusable instructions for an agent) too, so you spend more time with customers and less time copying and pasting between tools.
       </p>
       <ul>
         {building.map((post) => <li><a href={`/${post.slug}/`}>{post.data.title}</a>: {post.data.description}</li>)}
@@ -76,7 +76,7 @@ const schema = {
 
       <h2>Judge a model by what a usable result costs</h2>
       <p>
-        Don't shop by price alone. I did 309 model runs across four tasks. In the one on pulling action items out of call notes, Haiku 4.5 cost almost 8x what Sonnet 5 did to get to a usable result, because it failed 19 times out of 20. Test your own tasks, and have an actual person review the output before you share it.
+        Don't shop by price alone. I did 309 model runs across four tasks. In the one on pulling action items out of call notes, the lower-priced Haiku 4.5 cost almost 8x what Sonnet 5 did to get to a usable result, because it failed 19 times out of 20 (both on high effort). Test your own tasks, and have an actual person review the output before you share it.
       </p>
       <ul>
         {models.map((post) => <li><a href={`/${post.slug}/`}>{post.data.title}</a>: {post.data.description}</li>)}
@@ -84,7 +84,7 @@ const schema = {
 
       <h2>Agents should know who they're working with</h2>
       <p>
-        An agent gets a lot more useful once it knows your voice, your opinions and what you're working on. You don't need much infrastructure to do it. Mine is a handful of markdown files.
+        An agent gets a lot more useful once it knows your voice, your opinions and what you're working on. You don't need much infrastructure to do it. Mine is a handful of markdown files served over MCP.
       </p>
       <ul>
         {agents.map((post) => <li><a href={`/${post.slug}/`}>{post.data.title}</a>: {post.data.description}</li>)}
@@ -92,7 +92,7 @@ const schema = {
 
       <h2>The best way to learn is to make something</h2>
       <p>
-        I'm not an engineer. Most of what I know about AI came from side projects, usually because something bugged me and I wanted to fix it.
+        I'm not an engineer. I learn new technology by building something with it, often because something bugged me and I wanted to fix it.
       </p>
       <ul>
         {making.map((post) => <li><a href={`/${post.slug}/`}>{post.data.title}</a>: {post.data.description}</li>)}

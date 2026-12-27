@@ -106,7 +106,8 @@ test.describe("Smoke Tests", () => {
     const hrefs = await page
       .locator('main li a[href^="/"]')
       .evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
-    expect(hrefs.length).toBeGreaterThan(0);
+    expect(hrefs.length).toBeGreaterThanOrEqual(10);
+    await expect(page).toHaveTitle(/Product management and AI/);
     for (const href of hrefs) {
       expect((await request.get(href)).status(), href).toBe(200);
     }
