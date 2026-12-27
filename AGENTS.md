@@ -54,3 +54,10 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 - Emits nothing when `PUBLIC_POSTHOG_KEY` is unset (see `.env.example`). Anonymous (`person_profiles: 'identified_only'`), no session recording, honors `respect_dnt`.
 - **Reverse proxy (`/zuko/*` in `vercel.json`):** Same-origin proxy resists adblockers (`/zuko` is intentionally non-obvious — don't rename to `/ingest` or `/analytics`). Because `trailingSlash: 'always'` conflicts with `:path*` on trailing-slash POST paths, each trailing-slash endpoint (`/zuko/e/`, `/zuko/i/v0/e/`, `/zuko/flags/`, `/zuko/decide/`) **must have an explicit literal rewrite** or captures silently 404.
 - **Querying:** Project `491375` (dashboard `1782625`). Query through `content-plan`'s `scripts/posthog-dashboard` (key in `~/.config/posthog/personal-api-key`), **not** the PostHog MCP (disabled for token cost; defaults to another project). Ad-hoc queries must exclude legacy `/hynews/*` scanners (they spoof browser UAs and bypass `$virt_is_bot`) and cannot use lifecycle insights (no anonymous person profiles under `identified_only`).
+
+## Where we left off
+
+Follow-ups from the 2026-12-26 repo cleanup (#10):
+- Run `npx playwright install chromium && npm run test` locally so the 29 Chromium smoke tests run end-to-end (headless-shell download stalled during #10).
+- Delete stale merged remote branches on GitHub: `competitive-analysis-server`, `worry-or-not-pages`.
+- Decide on adding a GitHub Actions PR workflow for `npm run test` and addressing the 65 Dependabot alerts / Astro 6 + Tailwind v4 stack upgrade.
