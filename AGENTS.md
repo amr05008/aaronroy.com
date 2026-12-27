@@ -5,9 +5,10 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 ## Commands & Local Gotchas
 
 - `npm run dev` — local dev server (shows `draft: true` posts; RSS always excludes drafts).
-- `npm run test` — production build + Playwright suite (`tests/smoke.spec.ts`, `tests/related.spec.ts`). `npm run test:quick` skips the build.
+- `npm run test` — production build + Playwright suite (`tests/smoke.spec.ts`, `tests/related.spec.ts`). `npm run test:quick` skips the build. `.github/workflows/test.yml` runs the full suite on every pull request (direct pushes to `main`, including `blog-publish`, are not covered).
 - **Port 4321 must be free** for `npm run test`: Playwright starts its own preview server and refuses to reuse `npm run dev` so drafts aren't tested.
 - **Local dates render a day early**: `toLocaleDateString` formats UTC-midnight `pubDate`s in local time while Vercel builds in UTC. Use `TZ=UTC npm run build` (or `TZ=UTC npm run dev`) when verifying dates locally.
+- **`overrides` in `package.json`:** `@tailwindcss/typography` pins a vulnerable `postcss-selector-parser`; drop the override once it ships a patched pin or the Tailwind 4 upgrade lands.
 
 ## Skills & Git Boundary
 
@@ -58,6 +59,5 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 ## Where we left off
 
 Follow-ups from the 2026-12-26 repo cleanup (#10):
-- Run `npx playwright install chromium && npm run test` locally so the 29 Chromium smoke tests run end-to-end (headless-shell download stalled during #10).
 - Delete stale merged remote branches on GitHub: `competitive-analysis-server`, `worry-or-not-pages`.
-- Decide on adding a GitHub Actions PR workflow for `npm run test` and addressing the 65 Dependabot alerts / Astro 6 + Tailwind v4 stack upgrade.
+- Major upgrade planned for January 2027: Astro 5 → latest and Tailwind 3 → 4. The remaining `npm audit` findings can only be cleared by it. Until then, don't run `npm audit fix --force`.
