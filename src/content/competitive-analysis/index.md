@@ -32,7 +32,7 @@ The plugin uses a small server with four tools that do that work in one place:
 - **Hacker News mentions:** how much Hacker News talked about it, year by year.
 - **SEC filings:** what it has filed with the SEC, including Form D fundraising notices.
 
-All four read free, public sources, need no sign-in and keep no personal data (the [privacy page](/competitive-analysis/privacy/) has the details). If the server is busy or down, the teardown still finishes with the app's own browsing and tells you what it couldn't check.
+All four read public sources, need no sign-in and keep no personal data (the [privacy page](/competitive-analysis/privacy/) has the details). If the server is busy or down, the teardown still finishes with the app's own browsing and tells you what it couldn't check.
 
 ## Bring your own research tools, or don't
 
