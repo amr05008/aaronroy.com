@@ -99,6 +99,24 @@ test.describe("Smoke Tests", () => {
     await expect(page).toHaveTitle(/About/);
   });
 
+  test("product and AI page loads and its post links resolve", async ({ page, request }) => {
+    const response = await page.goto("/product-and-ai/");
+    expect(response?.status()).toBe(200);
+
+    const hrefs = await page
+      .locator('main li a[href^="/"]')
+      .evaluateAll((links) => links.map((a) => a.getAttribute("href")!));
+    expect(hrefs.length).toBeGreaterThanOrEqual(10);
+    await expect(page).toHaveTitle(/Product management and AI/);
+    for (const href of hrefs) {
+      expect((await request.get(href)).status(), href).toBe(200);
+    }
+
+    // The topic page only helps discovery if crawlers can reach it.
+    await page.goto("/");
+    await expect(page.locator('main a[href="/product-and-ai/"]')).toBeVisible();
+  });
+
   test("404 page renders correctly", async ({ page }) => {
     const response = await page.goto("/this-page-does-not-exist/");
     expect(response?.status()).toBe(404);
