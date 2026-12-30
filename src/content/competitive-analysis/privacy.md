@@ -21,7 +21,7 @@ The tools are built for companies and don't look people up. Their answers leave 
 
 It looks the company up in public sources and sends back dated, linked evidence: the Wayback Machine (web.archive.org); the company's public job board on Greenhouse, Lever or Ashby, plus a few careers pages on the company's own domain to find that board; Hacker News search (hn.algolia.com); and SEC EDGAR. Those sites see the page address, name or domain in a request from the server, with a user agent that names the plugin and my email address (EDGAR asks for one). Wayback Machine requests go through a small relay I run on Vercel, because the archive limits requests from Cloudflare's network.
 
-All of those are free. One fallback isn't: when the Wayback Machine rate-limits the server, or has no capture of a page it can read, the server asks [Exa](https://exa.ai), a search API, for the page's title and headings as Exa had them stored on up to four dates in the last seven months. Exa gets the page address and those dates under my account, which I pay for, and nothing about you. The server asks Exa at most 300 times a day in all, and not at all when the archive answered.
+All of those are free. One fallback isn't: when the Wayback Machine rate-limits a lookup before any capture in the range asked about is read, or the lookup finds no readable capture in that range, the server asks [Exa](https://exa.ai), a search API, for the page's title and headings as Exa had them stored by up to four dates in the last seven months. Exa gets the page address and those dates under my account, which I pay for, and nothing about you. The server asks Exa at most 300 times a day in all, and not at all when it read a capture in the range.
 
 ## What it keeps
 
@@ -33,7 +33,7 @@ All of those are free. One fallback isn't: when the Wayback Machine rate-limits 
 
 - Cloudflare hosts the server. Like any host, it sees the network address each request comes from, to route it and to slow down floods; I don't record those addresses. In ChatGPT and claude.ai, calls come from OpenAI's and Anthropic's servers; in an app that runs on your computer, such as Claude Code, they come from your computer. [Cloudflare's privacy policy](https://www.cloudflare.com/privacypolicy/) covers what it handles.
 - Vercel hosts the archive relay. It sees the server's requests, never yours, and passes each archive answer straight back without keeping it. [Vercel's privacy policy](https://vercel.com/legal/privacy-policy) covers what it handles.
-- Exa answers the fallback lookups when the archive can't be read. It sees the server's requests, never yours: a page address and a date. [Exa's privacy policy](https://exa.ai/privacy-policy) covers what it handles.
+- Exa answers the fallback lookups when no archived capture could be read. It sees the server's requests, never yours: a page address and a date. [Exa's privacy policy](https://exa.ai/privacy-policy) covers what it handles.
 - OpenAI or Anthropic, as with any conversation, under [OpenAI's privacy policy](https://openai.com/policies/privacy-policy/) or [Anthropic's](https://www.anthropic.com/legal/privacy).
 - The public websites the model reads with its own browsing, including the company's site, the Internet Archive and public job boards.
 - Any research plugin you connect yourself, such as Clay, under that vendor's terms. With Clay, that's the company's name and domain, never a person's. The plugin never asks you for a key and never stores one.
