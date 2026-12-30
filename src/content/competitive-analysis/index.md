@@ -16,7 +16,7 @@ Ask it for a "competitive analysis of _company_" and it comes back with a verdic
 
 Four methods are required on every run:
 
-- **Positioning history** from the Wayback Machine. What the homepage and pricing page used to say, and the day they changed.
+- **Positioning history.** What the homepage and pricing page used to say, and when that changed.
 - **Job-listing mining.** What a company is actually building shows up in job descriptions months before it ships.
 - **Contradictions** between sources, including the company's own pages. A discrepancy is a finding, not noise.
 - **Absence as evidence.** The review site with no reviews. The blog posts that now 404.
@@ -27,7 +27,7 @@ It ends with one of four verdicts: compelling, promising but unproven, structura
 
 The plugin uses a small server with four tools that do that work in one place:
 
-- **Page history:** when a page's copy changed, bracketed between two dated Wayback Machine captures.
+- **Page history:** how a page's title and headings changed over recent months, from a search index's stored copies.
 - **Job openings:** the company's open roles from its public Greenhouse, Lever or Ashby board.
 - **Hacker News mentions:** how much Hacker News talked about it, year by year.
 - **SEC filings:** what it has filed with the SEC, including Form D fundraising notices.
