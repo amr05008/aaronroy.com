@@ -9,6 +9,7 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 - **Port 4321 must be free** for `npm run test`: Playwright starts its own preview server and refuses to reuse `npm run dev` so drafts aren't tested.
 - **Local dates render a day early**: `toLocaleDateString` formats UTC-midnight `pubDate`s in local time while Vercel builds in UTC. Use `TZ=UTC npm run build` (or `TZ=UTC npm run dev`) when verifying dates locally.
 - **`overrides` in `package.json`:** `@tailwindcss/typography` pins a vulnerable `postcss-selector-parser`; drop the override only once the plugin ships a patched pin or is removed (0.5.20 supports Tailwind 4 and still has the bad pin).
+- **Playwright browser install hangs on the mini:** `npx playwright install` (1.57.0, Node 26) downloads the browser, then stalls at "extracting archive", and tests fail with "Executable doesn't exist". Workaround: stop it, `unzip` the archive it left in `$TMPDIR/playwright-download-*/` into `~/Library/Caches/ms-playwright/chromium_headless_shell-<build>/`, and `touch INSTALLATION_COMPLETE` there. Needed again after each Playwright bump until the installer is fixed.
 - **Node 22.22.1 or later:** `sitemap` 10 (via `@astrojs/sitemap`) requires it. Not in `engines`, because Vercel would let that override the project's Node setting.
 
 ## Skills & Git Boundary
@@ -60,8 +61,5 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 
 ## Where we left off
 
-- Local `npm run test` is broken on the mini (2026-12-30): Playwright's browser install for build 1200 hangs mid-extract and leaves a partial `~/Library/Caches/ms-playwright/chromium_headless_shell-1200`, so 29 browser tests fail at launch. CI on pull requests still runs the suite. Fix: clear that cache folder and rerun `npx playwright install --only-shell chromium`.
-
 Follow-ups from the 2026-12-26 repo cleanup (#10):
-- Delete stale merged remote branches on GitHub: `competitive-analysis-server`, `worry-or-not-pages`.
 - Major upgrade planned for January 2027: Astro 5 → latest and Tailwind 3 → 4. The remaining `npm audit` findings can only be cleared by it. Until then, don't run `npm audit fix --force`.
