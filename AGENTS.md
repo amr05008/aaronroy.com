@@ -28,6 +28,7 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 - **Competitive Analysis plugin pages:** Copy lives in `src/content/competitive-analysis/{index,privacy,terms}.md` (edited via vault symlink `_areas/competitive-analysis/site`). **Keep the `## Support` heading** — plugin manifests link to `#support`.
 - **Course flyovers (`public/cx/*.html`):** Owned by `~/repos/cx-flyover` and deployed via its `scripts/deploy.py --yes`. **Never hand-edit copies here.** Shared by direct link only: `noindex`, out of sitemap, unlinked from nav/posts.
 - **Videos:** YouTube embeds (`@aaron_wa`) only — no self-hosted MP4s.
+- **`/about/` copy:** Hand-written in `src/pages/about.astro`. The vault note `_areas/content/aaronroy.com/About Me.md` is the draft, not a symlink, so port changes by hand, and expand any `lnkd.in` shortlinks to the direct URL (review blocks opaque shortlinks).
 - **Draft fixture:** Keep `src/content/blog/example-draft-post.md` (`draft: true`) — it is the sole draft exercising draft exclusion in builds and smoke tests.
 - **Site config (`src/config.ts`):** Single source of truth for `LATEST_COUNT` (homepage latest posts), `BUTTONDOWN_USERNAME`, and `SITE`/`AUTHOR` JSON-LD entity `@id`s (`#website`, `#person`). Post `description` renders visibly as the dek under H1 (must be non-empty).
 
@@ -58,6 +59,8 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 - **Querying:** Project `491375` (dashboard `1782625`). Query through `content-plan`'s `scripts/posthog-dashboard` (key in `~/.config/posthog/personal-api-key`), **not** the PostHog MCP (disabled for token cost; defaults to another project). Ad-hoc queries must exclude legacy `/hynews/*` scanners (they spoof browser UAs and bypass `$virt_is_bot`) and cannot use lifecycle insights (no anonymous person profiles under `identified_only`).
 
 ## Where we left off
+
+- Local `npm run test` is broken on the mini (2026-12-30): Playwright's browser install for build 1200 hangs mid-extract and leaves a partial `~/Library/Caches/ms-playwright/chromium_headless_shell-1200`, so 29 browser tests fail at launch. CI on pull requests still runs the suite. Fix: clear that cache folder and rerun `npx playwright install --only-shell chromium`.
 
 Follow-ups from the 2026-12-26 repo cleanup (#10):
 - Delete stale merged remote branches on GitHub: `competitive-analysis-server`, `worry-or-not-pages`.
