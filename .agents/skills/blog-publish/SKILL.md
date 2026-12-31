@@ -50,12 +50,12 @@ Run every row. Each row's procedure is the check — "looks fine" is not a resul
 
 | # | Check | Procedure |
 |---|-------|-----------|
-| 1 | Frontmatter schema | Parses as YAML; has title, description, pubDate; matches `src/content/config.ts` |
+| 1 | Frontmatter schema | Parses as YAML; has title, description, pubDate; matches `src/content/config.ts`. `categories` must be the inline form (`categories: ["Bikes"]`): Obsidian rewrites it to a YAML list when Aaron edits properties, and the smoke test rejects that, so re-check right before committing |
 | 2 | Description quality | 120–160 chars, specific and handcrafted. "Present" is not the bar — a placeholder or generic sentence fails this row |
 | 3 | pubDate | Equals today's date. **Never a future date** — the build hard-fails on one (it would poison the sitemap's `<lastmod>`, including the homepage's) |
 | 3b | updatedDate (edits only) | Republishing a post that's already live after a **material** content change? Add `updatedDate: <today>`. It drives the sitemap's `<lastmod>`, which is Google's signal to re-crawl — without it an edited post looks unchanged and may not be re-indexed for months. Typo fixes don't count; don't touch it for those, an inaccurate `<lastmod>` gets the whole site's discounted. Alternative Aaron uses when re-sharing a revised post: move `pubDate` to today instead (done for the LLM-costs post, 08-19 → 08-24); `<lastmod>` follows `pubDate`, so no `updatedDate`. His call, not the default |
 | 4 | Categories pre-exist | A category is valid only if **another published post already uses it**. Check with `grep -l '<category>' src/content/blog/*.md*` excluding this post (`node scripts/count-categories.js` counts this post too, so its output self-confirms — don't trust a count of 1). Any new category → stop and ask Aaron |
-| 5 | Image location + naming | Every post image lives in `public/images/<kebab-slug>/` with kebab-case filenames. No spaces anywhere in the path. Older folders with spaces (e.g. `Experiments with Strava MCP/`) are legacy warts, not precedent — move/rename and update references |
+| 5 | Image location + naming | Every post image lives in `public/images/<kebab-slug>/` with kebab-case filenames. No spaces anywhere in the path. Older folders with spaces (e.g. `Experiments with Strava MCP/`) are legacy warts, not precedent — move/rename and update references. Images pasted in Obsidian land in the gitignored `public/images/attachments/` as `![[...]]` embeds, which neither deploy nor render: move the file and rewrite it as a standard `![alt](/images/<slug>/<file>)` |
 | 6 | Image weight | Each image ≤ 300 KB. Over → downscale to ≤ 1600px wide (`sips --resampleWidth 1600`) and/or `pngquant --quality=65-85` |
 | 7 | Image references resolve | Every `![...]` path maps to a real file |
 | 7b | Image captions | A visible caption is an italic line directly under the image (no blank line between): `![alt](...)` then `*caption*` — `.prose img + em` in `src/styles/global.css` styles it. Don't hand-write `<figure>/<figcaption>` HTML in new posts. Every post image already gets a 1px gray border from `.prose img` — don't add one to the image file |
@@ -78,11 +78,25 @@ Present, then **stop and wait for Aaron's go**:
 
 ### 4. Publish (only after "go")
 
+`main` only accepts pull requests, so a direct push is rejected. Publish through one:
+
 ```bash
-git add <post + images> && git commit -m "Publish: <title>" && git push
+git fetch origin main && git switch -c publish/<slug> origin/main   # never from the current HEAD
+git add <post + images> && git commit -m "Publish: <title>" && git push -u origin publish/<slug>
+git diff --stat origin/main...HEAD   # must list only the post and its images
+gh pr create --title "Publish: <title>" --body "<what, tests run, follow-ups>"
+gh pr checks --watch && gh pr merge --squash --delete-branch
 ```
 
-Single commit; don't also run /send-it for the post. Then verify live:
+Branch from `origin/main` so commits sitting on whatever branch was checked out
+can't ride along. `gh pr checks --watch` exits with "no checks reported" until
+GitHub registers the `test` run: wait and rerun it, and never merge on that
+message or on a failed check.
+
+Aaron's "go" at the gate covers the merge of a content-only post; if the
+`origin/main...HEAD` diff holds anything else (code, config), stop: that needs the
+usual review first. Single commit; don't also run
+/send-it for the post. Then verify live:
 `curl -sI https://aaronroy.com/<slug>/` returns 200 (Vercel takes ~1 min) and
 the post appears in `https://aaronroy.com/rss.xml`.
 

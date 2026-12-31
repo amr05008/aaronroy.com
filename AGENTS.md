@@ -5,7 +5,7 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 ## Commands & Local Gotchas
 
 - `npm run dev` — local dev server (shows `draft: true` posts; RSS always excludes drafts).
-- `npm run test` — production build + Playwright suite (`tests/smoke.spec.ts`, `tests/related.spec.ts`). `npm run test:quick` skips the build. `.github/workflows/test.yml` runs the full suite on every pull request (direct pushes to `main`, including `blog-publish`, are not covered).
+- `npm run test` — production build + Playwright suite (`tests/smoke.spec.ts`, `tests/related.spec.ts`). `npm run test:quick` skips the build. `.github/workflows/test.yml` runs the full suite on every pull request (so `blog-publish` posts are covered too, now that they go through a pull request).
 - **Port 4321 must be free** for `npm run test`: Playwright starts its own preview server and refuses to reuse `npm run dev` so drafts aren't tested.
 - **Local dates render a day early**: `toLocaleDateString` formats UTC-midnight `pubDate`s in local time while Vercel builds in UTC. Use `TZ=UTC npm run build` (or `TZ=UTC npm run dev`) when verifying dates locally.
 - **`overrides` in `package.json`:** `@tailwindcss/typography` pins a vulnerable `postcss-selector-parser`; drop the override only once the plugin ships a patched pin or is removed (0.5.20 supports Tailwind 4 and still has the bad pin).
@@ -21,7 +21,7 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 | Scaffold a draft or publish live | `blog-publish` | `.agents/skills/blog-publish/` (symlinked at `.claude/skills/`) |
 | Build or update `/cx/` course flyovers | `cx-flyover` | `~/.agents/skills/` (repo: `~/repos/cx-flyover`) |
 
-- **Git boundary:** Publishing content via `blog-publish` commits and pushes directly to `main` after gate approval (single commit; Vercel auto-deploys `main`; don't also run `/send-it`). Code, config, and infra changes use a branch + PR + review before merging. Rationale for `blog-publish` is in `docs/decisions/005-blog-publish-skill.md`.
+- **Git boundary:** `main` only accepts pull requests (repository rule; a direct push is rejected). Publishing via `blog-publish` is one commit on a `publish/<slug>` branch and a PR, squash-merged once the `test` check passes: gate approval covers that merge, with no second-agent review for a content-only post (Vercel auto-deploys `main`; don't also run `/send-it`). Code, config, and infra changes use a branch + PR + review before merging. Rationale for `blog-publish` is in `docs/decisions/005-blog-publish-skill.md` (written when posts were pushed straight to `main`).
 
 ## Content & External Ownership
 
