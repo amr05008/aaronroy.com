@@ -61,5 +61,6 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 
 ## Where we left off
 
-Follow-ups from the 2026-12-26 repo cleanup (#10):
+As of 2026-12-31:
+- **Buttondown send is batched:** no email went out for the 2026 CX post (`/spills-thrills-and-mud-2026-cx-season/`, #20). Aaron plans another post in January 2027 and one Buttondown send at the end of January covering both, so don't prompt for a send when the January post is published.
 - Major upgrade planned for January 2027: Astro 5 → latest and Tailwind 3 → 4. The remaining `npm audit` findings can only be cleared by it. Until then, don't run `npm audit fix --force`.
