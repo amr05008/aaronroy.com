@@ -25,7 +25,7 @@ Personal static blog for Aaron Michael Roy (Astro + Tailwind + Vercel, live at `
 
 ## Content & External Ownership
 
-- **Obsidian vault symlinks:** Edit published posts directly in `src/content/blog/` (vault `areas/blog/` symlinks here; vault `images/` symlinks to `public/images/`). **Never rename `public/images/`** (dangles the vault) and never copy a live post back to a vault draft.
+- **Obsidian vault symlinks:** Edit published posts directly in `src/content/blog/` (vault `_areas/blog/` symlinks here; vault `images/` symlinks to `public/images/`). **Never rename `public/images/`** (dangles the vault) and never copy a live post back to a vault draft.
 - **Competitive Analysis plugin pages:** Copy lives in `src/content/competitive-analysis/{index,privacy,terms}.md` (edited via vault symlink `_areas/competitive-analysis/site`). **Keep the `## Support` heading** — plugin manifests link to `#support`.
 - **Course flyovers (`public/cx/*.html`):** Owned by `~/repos/cx-flyover` and deployed via its `scripts/deploy.py --yes`. **Never hand-edit copies here.** Shared by direct link only: `noindex`, out of sitemap, unlinked from nav/posts.
 - **Videos:** YouTube embeds (`@aaron_wa`) only — no self-hosted MP4s.
