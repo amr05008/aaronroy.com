@@ -81,15 +81,21 @@ Present, then **stop and wait for Aaron's go**:
 `main` only accepts pull requests, so a direct push is rejected. Publish through one:
 
 ```bash
-git switch -c publish/<slug>
+git fetch origin main && git switch -c publish/<slug> origin/main   # never from the current HEAD
 git add <post + images> && git commit -m "Publish: <title>" && git push -u origin publish/<slug>
+git diff --stat origin/main...HEAD   # must list only the post and its images
 gh pr create --title "Publish: <title>" --body "<what, tests run, follow-ups>"
-gh pr checks --watch            # wait for `test`
-gh pr merge --squash --delete-branch
+gh pr checks --watch && gh pr merge --squash --delete-branch
 ```
 
-Aaron's "go" at the gate covers the merge of a content-only post; anything else in
-the diff (code, config) needs the usual review first. Single commit; don't also run
+Branch from `origin/main` so commits sitting on whatever branch was checked out
+can't ride along. `gh pr checks --watch` exits with "no checks reported" until
+GitHub registers the `test` run: wait and rerun it, and never merge on that
+message or on a failed check.
+
+Aaron's "go" at the gate covers the merge of a content-only post; if the
+`origin/main...HEAD` diff holds anything else (code, config), stop: that needs the
+usual review first. Single commit; don't also run
 /send-it for the post. Then verify live:
 `curl -sI https://aaronroy.com/<slug>/` returns 200 (Vercel takes ~1 min) and
 the post appears in `https://aaronroy.com/rss.xml`.
